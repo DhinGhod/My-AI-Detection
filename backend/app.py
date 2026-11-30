@@ -96,6 +96,8 @@ def normalize_predict_url(url: str) -> str:
         cleaned = "https://" + cleaned
     parts = urlsplit(cleaned)
     hostname = parts.hostname or ""
+    if hostname.endswith(".a.run.app") and not hostname.startswith("predict-"):
+        hostname = "predict-" + hostname
     path = parts.path.rstrip("/")
     if path.endswith("/docs"):
         path = path[:-5]
