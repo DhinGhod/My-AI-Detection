@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Technical Portfolio Report: Machine Learning & Computer Vision Deployment</title>
+  <style>
+    @media print {
+      body { margin: 0; padding: 20px; font-size: 11pt; color: #000; }
+      .no-print { display: none; }
+      h1, h2, h3 { page-break-after: avoid; }
+      table { page-break-inside: avoid; }
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      color: #1e293b;
+      background-color: #f8fafc;
+      margin: 0;
+      padding: 40px 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 48px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      border: 1px solid #e2e8f0;
+    }
+    .header {
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+    }
+    h1 {
+      font-size: 26px;
+      color: #0f172a;
+      margin: 0 0 12px 0;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    .meta {
+      font-size: 14px;
+      color: #64748b;
+      margin: 0;
+    }
+    h2 {
+      font-size: 20px;
+      color: #1e3a8a;
+      margin: 32px 0 16px 0;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 8px;
+    }
+    h3 {
+      font-size: 16px;
+      color: #334155;
+      margin: 20px 0 10px 0;
+    }
+    p, li {
+      font-size: 14.5px;
+      color: #334155;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 13.5px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 14px;
+      text-align: left;
+    }
+    th {
+      background-color: #f1f5f9;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge-success { background: #dcfce7; color: #166534; }
+    .badge-info { background: #e0f2fe; color: #0369a1; }
+    .callout {
+      background: #f8fafc;
+      border-left: 4px solid #3b82f6;
+      padding: 16px;
+      margin: 20px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .code-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 13px;
+      overflow-x: auto;
+    }
+    .print-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+    .print-btn:hover { background: #1d4ed8; }
+  </style>
+</head>
+<body>
+  <button class="print-btn no-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
+
+  <div class="container">
+    <div class="header">
+      <h1>Technical Portfolio Report:<br>Machine Learning & Computer Vision Deployment</h1>
+      <p class="meta"><strong>Author:</strong> AI Engineering Team &nbsp;|&nbsp; <strong>Date:</strong> November 30, 2026 &nbsp;|&nbsp; <strong>Status:</strong> Completed & Verified</p>
+    </div>
+
+    <h2>Executive Summary</h2>
+    <p>This report documents the implementation, empirical evaluation, and production deployment of three distinct applied artificial intelligence projects:</p>
+    <ol>
+      <li><strong>Assignment 1:</strong> Botanical multi-class taxonomic classification on the Fisher's Iris benchmark with scikit-learn and an interactive model exploration web dashboard.</li>
+      <li><strong>Assignment 2:</strong> Cardiac risk stratification using hospital clinical records, balancing precision and recall for diagnostic sensitivity.</li>
+      <li><strong>Assignment 3:</strong> Computer vision face recognition using fine-tuned Ultralytics YOLO containerized on Google Cloud Run and deployed to Vercel's global edge network.</li>
+    </ol>
+
+    <h2>1. Assignment 1: Iris Species Classification & Web Dashboard</h2>
+    <h3>1.1 Dataset & Morphological Features</h3>
+    <p>Using <code>sklearn.datasets.load_iris</code>, 150 floral specimens across three balanced classes (50 <em>Setosa</em>, 50 <em>Versicolor</em>, 50 <em>Virginica</em>) were evaluated on four continuous attributes: Sepal Length, Sepal Width, Petal Length, and Petal Width. Data was partitioned using a stratified 80/20 train/test split (120 training / 30 holdout test samples) with <code>StandardScaler</code> normalization.</p>
+
+    <h3>1.2 Algorithmic Comparison</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>5-Fold CV Accuracy</th>
+          <th>Test Accuracy</th>
+          <th>Precision (Macro)</th>
+          <th>Recall (Macro)</th>
+          <th>F1-Score (Macro)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>K-Nearest Neighbors (k=5)</strong></td>
+          <td><span class="badge badge-success">97.33% ± 2.5%</span></td>
+          <td>93.33%</td>
+          <td>0.9444</td>
+          <td>0.9333</td>
+          <td>0.9327</td>
+        </tr>
+        <tr>
+          <td><strong>SVM (RBF Kernel)</strong></td>
+          <td>96.00% ± 3.9%</td>
+          <td><span class="badge badge-success">96.67%</span></td>
+          <td>0.9697</td>
+          <td>0.9667</td>
+          <td>0.9666</td>
+        </tr>
+        <tr>
+          <td><strong>Logistic Regression (L2)</strong></td>
+          <td>95.33% ± 4.5%</td>
+          <td>93.33%</td>
+          <td>0.9333</td>
+          <td>0.9333</td>
+          <td>0.9333</td>
+        </tr>
+        <tr>
+          <td><strong>Random Forest (100 trees)</strong></td>
+          <td>94.67% ± 2.7%</td>
+          <td>90.00%</td>
+          <td>0.9024</td>
+          <td>0.9000</td>
+          <td>0.8997</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><em>Key takeaway:</em> SVM yielded the single highest test accuracy (96.67%), while KNN demonstrated the most reliable generalized performance across cross-validation folds (97.33%).</p>
+
+    <h3>1.3 Web Dashboard</h3>
+    <p>Packaged using Flask with real-time range sliders, instant pre-fill buttons for species samples, and predicted class probability gauges.</p>
+
+    <h2>2. Assignment 2: Hospital Cardiac Risk Classification</h2>
+    <h3>2.1 Clinical Diagnostic Problem</h3>
+    <p>Using <code>hospital_synthetic_dataset.csv</code>, an automated screening system was developed to categorize patients as elevated cardiac risk (1) vs low risk (0). In clinical decision tools, missing a sick patient (False Negative) has grave consequences compared to an extra checkup (False Positive), necessitating prioritization of <strong>Sensitivity / Recall</strong>.</p>
+
+    <h3>2.2 Model Performance (Gradient Boosting Classifier)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Evaluation Metric</th>
+          <th>Score</th>
+          <th>Clinical Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Accuracy</strong></td><td>54.00%</td><td>Overall baseline accuracy across noisy clinical data.</td></tr>
+        <tr><td><strong>Recall (Sensitivity)</strong></td><td><span class="badge badge-success">66.04%</span></td><td>Correctly caught 35 out of 53 diseased patients.</td></tr>
+        <tr><td><strong>Precision</strong></td><td>55.56%</td><td>Proportion of positive alerts that were true positive disease.</td></tr>
+        <tr><td><strong>F1-Score</strong></td><td>60.34%</td><td>Harmonic balance of precision and recall.</td></tr>
+        <tr><td><strong>ROC-AUC</strong></td><td>0.5383</td><td>Discrimination capability across variable thresholds.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Confusion Matrix (Holdout Test N = 100):</strong><br>
+      • True Negatives: 19 &nbsp;|&nbsp; False Positives: 28<br>
+      • False Negatives: 18 &nbsp;|&nbsp; True Positives: 35
+    </div>
+
+    <h2>3. Assignment 3: Custom Ultralytics Face Detection & Production Cloud Deployment</h2>
+    <h3>3.1 Architecture Overview</h3>
+    <p>A fine-tuned Ultralytics YOLO model for facial recognition of <strong>Vinyo Daniel</strong> was containerized on <strong>Google Cloud Run</strong> and connected to a serverless edge web application on <strong>Vercel</strong> (<code>https://my-ai-detection.vercel.app/</code>).</p>
+
+    <h3>3.2 Infrastructure Challenges & Engineering Solutions</h3>
+    <ul>
+      <li><strong>Challenge 1 (Initial 404 "Not found."):</strong> Flask attempted to serve static files from <code>frontend/</code> using <code>send_from_directory()</code>, but Vercel serverless functions bundle only Python files. <em>Solution:</em> Decoupled assets into a root <code>public/</code> folder for Vercel Edge CDN hosting.</li>
+      <li><strong>Challenge 2 (Rewrite Collisions):</strong> Catch-all rewrite rules forwarded requests to <code>/api/index</code>, stripping <code>/api/detect</code>. <em>Solution:</em> Implemented native file-based serverless handlers (<code>api/detect.py</code> and <code>api/health.py</code>).</li>
+      <li><strong>Challenge 3 (Cloud Run Host URL Formatting):</strong> Vercel environment variables dropped the <code>predict-</code> subdomain prefix. <em>Solution:</em> Built an automatic URL normalizer in <code>backend/app.py</code> that auto-repairs missing subdomains and paths before contacting upstream microservices.</li>
+    </ul>
+
+    <h3>3.3 Live Verification on Crowd Imagery</h3>
+    <div class="code-block">
+POST https://my-ai-detection.vercel.app/api/detect
+Status: 200 OK
+{
+  "detected": true,
+  "count": 1,
+  "message": "Vinyo Daniel detected successfully!",
+  "detections": [{
+    "name": "Vinyo Daniel",
+    "confidence": 0.61281,
+    "box": { "x1": 479.61, "y1": 325.35, "x2": 507.30, "y2": 353.28 }
+  }]
+}
+    </div>
+
+    <h2>4. Summary Comparison</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Assignment</th>
+          <th>Dataset</th>
+          <th>Model</th>
+          <th>Top Metric</th>
+          <th>Deployment Target</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Assignment 1</td>
+          <td>Iris Species (Tabular)</td>
+          <td>K-NN / SVM (RBF)</td>
+          <td>96.67% Test Acc (97.33% CV)</td>
+          <td>Local Flask Dashboard</td>
+        </tr>
+        <tr>
+          <td>Assignment 2</td>
+          <td>Hospital Cardiac (Tabular)</td>
+          <td>Gradient Boosting</td>
+          <td>66.04% Recall (Sensitivity)</td>
+          <td>Clinical Triage Web App</td>
+        </tr>
+        <tr>
+          <td>Assignment 3</td>
+          <td>Face Recognition (Vision)</td>
+          <td>Ultralytics YOLO</td>
+          <td>61.28% Confidence / Bounding Box</td>
+          <td>Google Cloud Run + Vercel Edge</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
