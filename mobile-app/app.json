@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Vinyo Daniel AI",
+    "slug": "vinyo-daniel-ai",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#071322"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.vinyo.ai"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#071322"
+      },
+      "package": "com.vinyo.ai"
+    }
+  }
+}

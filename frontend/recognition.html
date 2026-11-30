@@ -10,6 +10,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="recognition.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Vinyo AI">
 </head>
 <body>
   <header class="topbar">
@@ -34,8 +39,12 @@
             <svg viewBox="0 0 24 24"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
           <div class="drop-copy"><strong>Drop a photo here</strong><span>or browse from your device</span></div>
-          <button id="browse-btn" class="button button-quiet" type="button">Browse Image</button>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:8px;">
+            <button id="browse-btn" class="button button-quiet" type="button">Browse Gallery</button>
+            <button id="camera-btn" class="button button-primary" type="button">📸 Open Camera</button>
+          </div>
           <input id="file-input" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden>
+          <input id="camera-input" type="file" accept="image/*" capture="environment" hidden>
         </div>
         <p class="upload-note">JPG, JPEG, PNG or WEBP <span>·</span> up to 10 MB</p>
       </div>
@@ -75,5 +84,12 @@
     <footer><span>VINYO DANIEL AI RECOGNITION</span><span>Powered by a custom YOLO26 model</span></footer>
   </main>
   <script src="recognition.js" defer></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>

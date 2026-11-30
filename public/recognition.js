@@ -6,7 +6,8 @@ const TARGET_NAME = "Vinyo Daniel";
 const $ = (id) => document.getElementById(id);
 const el = {
   statusDot: $("status-dot"), statusText: $("status-text"), dropzone: $("dropzone"),
-  browse: $("browse-btn"), input: $("file-input"), previewPanel: $("preview-panel"),
+  browse: $("browse-btn"), input: $("file-input"),
+  cameraBtn: $("camera-btn"), cameraInput: $("camera-input"), previewPanel: $("preview-panel"),
   fileName: $("file-name"), imageSize: $("image-size"), image: $("preview-image"),
   canvas: $("result-canvas"), loading: $("image-loading"), analyze: $("analyze-btn"),
   change: $("change-btn"), result: $("result-panel"), indicator: $("result-indicator"),
@@ -66,13 +67,16 @@ function drawPreview(blob) {
 }
 async function prepareImage(file) {
   const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
-  const scale = Math.min(1, 1920 / Math.max(bitmap.width, bitmap.height));
+  const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  const maxEdge = isMobile ? 1280 : 1600;
+  const quality = isMobile ? 0.82 : 0.88;
+  const scale = Math.min(1, maxEdge / Math.max(bitmap.width, bitmap.height));
   const canvas = document.createElement("canvas");
   canvas.width = Math.max(1, Math.round(bitmap.width * scale));
   canvas.height = Math.max(1, Math.round(bitmap.height * scale));
   canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   bitmap.close();
-  const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.9));
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", quality));
   if (!blob) throw new Error("This photo could not be prepared for analysis.");
   state.blob = blob;
   drawPreview(blob);
@@ -234,6 +238,14 @@ async function checkHealth() {
 }
 function bindEvents() {
   el.browse.addEventListener("click", () => el.input.click());
+  if (el.cameraBtn && el.cameraInput) {
+    el.cameraBtn.addEventListener("click", () => el.cameraInput.click());
+    el.cameraInput.addEventListener("change", () => {
+      const file = el.cameraInput.files && el.cameraInput.files[0];
+      if (file) selectFile(file);
+      el.cameraInput.value = "";
+    });
+  }
   el.change.addEventListener("click", () => el.input.click());
   el.dropzone.addEventListener("click", (event) => {
     if (!event.target.closest("button")) el.input.click();
