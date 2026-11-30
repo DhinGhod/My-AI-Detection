@@ -1,5 +1,12 @@
 [project]
+name = "vinyo-daniel-ai"
+version = "1.0.0"
 requires-python = ">=3.12"
+dependencies = [
+    "Flask>=3.0.0,<4.0.0",
+    "python-dotenv>=1.0.1,<2.0.0",
+    "requests>=2.32.0,<3.0.0"
+]
 
 [tool.vercel]
 entrypoint = "backend.app:app"
