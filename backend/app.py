@@ -23,7 +23,8 @@ from werkzeug.exceptions import HTTPException
 
 load_dotenv(Path(__file__).resolve().parent / ".env")
 
-FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+PUBLIC_DIR = Path(__file__).resolve().parent.parent / "public"
+FRONTEND_DIR = PUBLIC_DIR if PUBLIC_DIR.exists() else (Path(__file__).resolve().parent.parent / "frontend")
 DOCS_URL = "https://docs.ultralytics.com/platform/deploy/inference"
 MAX_IMAGE_BYTES = 10 * 1024 * 1024
 TARGET_CLASS_DEFAULT = "Vinyo Daniel"
@@ -483,8 +484,10 @@ def detect():
 
 
 @app.get("/")
+@app.get("/index.html")
 def index():
-    return send_from_directory(FRONTEND_DIR, "recognition.html")
+    html_name = "index.html" if (FRONTEND_DIR / "index.html").exists() else "recognition.html"
+    return send_from_directory(FRONTEND_DIR, html_name)
 
 
 @app.get("/recognition.css")
