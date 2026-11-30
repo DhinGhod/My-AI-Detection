@@ -31,6 +31,20 @@ python app.py
 
 After setting both environment values and restarting Flask, open <http://127.0.0.1:5000>.
 
+## Deploy to Vercel
+
+The repository root is the Vercel project root. Keep the **Root Directory** set to the repository root (not `backend`). Vercel uses `pyproject.toml` to load the existing Flask `app` from `backend/app.py`; `vercel.json` includes the frontend files in the function bundle and sets a 120-second maximum duration. The root `requirements.txt` installs the existing backend dependencies.
+
+In the Vercel project settings, add these environment variables for each environment you deploy (Production, Preview, and Development as needed):
+
+- `ULTRALYTICS_API_KEY` — active key authorized for the deployment; keep it server-side.
+- `ULTRALYTICS_ENDPOINT_URL` — exact HTTPS prediction URL ending in `/predict`.
+- `TARGET_CLASS` — optional; defaults to `Vinyo Daniel`.
+
+Do not commit `backend/.env` or put the API key in frontend code. Redeploy after changing Vercel environment variables. Without the API key and endpoint URL, the website and `/api/health` still load, but image inference returns a clear configuration error until credentials are set.
+
+After deployment, verify `/`, `/recognition.css`, `/recognition.js`, and `/api/health`. An image request is served by a Vercel Function and is subject to your plan's function duration and request-size limits; the app's local upload limit is 10 MB.
+
 ## Request and response
 
 The browser prepares an orientation-corrected JPEG (maximum edge 1920 px) and sends it only to Flask as multipart field `image`. Flask validates the image signature and 10 MB limit, then sends multipart field `file`, `conf`, and `iou` to the exact endpoint URL with `Authorization: Bearer …`.
