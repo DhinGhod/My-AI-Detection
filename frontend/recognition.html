@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071322">
+  <meta name="description" content="Check a photograph for Vinyo Daniel with a deployed YOLO26 model.">
+  <title>Vinyo Daniel AI Recognition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="recognition.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Vinyo Daniel AI Recognition home">
+      <span class="brand-mark" aria-hidden="true">VD</span>
+      <span>VINYO DANIEL <b>AI</b></span>
+    </a>
+    <span class="service-status"><i id="status-dot"></i><span id="status-text">Checking model</span></span>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow"><span></span> PHOTO RECOGNITION</p>
+      <h1 id="page-title">Find Vinyo<br><span>Daniel.</span></h1>
+      <p class="lede">Choose a photo and let the trained model look for Vinyo Daniel. Matching results are marked directly on the image.</p>
+    </section>
+
+    <section class="recognition" aria-label="Photo recognition">
+      <div class="upload-panel">
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose an image or drop it here">
+          <div class="upload-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="drop-copy"><strong>Drop a photo here</strong><span>or browse from your device</span></div>
+          <button id="browse-btn" class="button button-quiet" type="button">Browse Image</button>
+          <input id="file-input" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden>
+        </div>
+        <p class="upload-note">JPG, JPEG, PNG or WEBP <span>·</span> up to 10 MB</p>
+      </div>
+
+      <div id="preview-panel" class="preview-panel" hidden>
+        <div class="preview-head">
+          <div><span class="section-label">YOUR PHOTO</span><p id="file-name">Selected image</p></div>
+          <button id="change-btn" class="text-button" type="button">Change photo</button>
+        </div>
+        <div id="image-stage" class="image-stage">
+          <img id="preview-image" alt="Selected photo preview">
+          <canvas id="result-canvas" aria-label="Photo with Vinyo Daniel detection boxes"></canvas>
+          <div id="image-loading" class="loading-overlay" hidden>
+            <span class="spinner" aria-hidden="true"></span><span>Checking the photo</span>
+          </div>
+        </div>
+        <div class="preview-footer">
+          <span id="image-size" class="image-size"></span>
+          <button id="analyze-btn" class="button button-primary" type="button" disabled>
+            <span>Find Vinyo Daniel</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <section id="result-panel" class="result-panel" aria-live="polite" hidden>
+        <div id="result-indicator" class="result-indicator" aria-hidden="true"></div>
+        <div class="result-copy"><p id="result-title" class="result-title"></p><p id="result-detail" class="result-detail"></p></div>
+        <dl id="result-stats" class="result-stats" hidden>
+          <div><dt>CONFIDENCE</dt><dd id="result-confidence">—</dd></div>
+          <div><dt>DETECTIONS</dt><dd id="result-count">0</dd></div>
+        </dl>
+      </section>
+      <p id="error-message" class="error-message" role="alert" hidden></p>
+    </section>
+
+    <footer><span>VINYO DANIEL AI RECOGNITION</span><span>Powered by a custom YOLO26 model</span></footer>
+  </main>
+  <script src="recognition.js" defer></script>
+</body>
+</html>
