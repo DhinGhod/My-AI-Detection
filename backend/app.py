@@ -88,41 +88,51 @@ def is_placeholder(value: str) -> bool:
     return any(marker in lowered for marker in markers)
 
 
+def normalize_predict_url(url: str) -> str:
+    cleaned = url.strip().strip("'\"")
+    if not cleaned:
+        return ""
+    if not cleaned.startswith(("http://", "https://")):
+        cleaned = "https://" + cleaned
+    parts = urlsplit(cleaned)
+    hostname = parts.hostname or ""
+    path = parts.path.rstrip("/")
+    if path.endswith("/docs"):
+        path = path[:-5]
+    if not path.endswith("/predict"):
+        path = path + "/predict"
+    return f"https://{hostname}{path}"
+
+
 def deployment_settings() -> tuple[str, str, str | None]:
     """Return (api_key, predict_url, error_message)."""
-    api_key = env_value("ULTRALYTICS_API_KEY")
-    predict_url = env_value("ULTRALYTICS_ENDPOINT_URL")
+    api_key = env_value("ULTRALYTICS_API_KEY").strip("'\"")
+    raw_predict_url = env_value("ULTRALYTICS_ENDPOINT_URL").strip("'\"")
     missing = []
     if is_placeholder(api_key):
         missing.append("ULTRALYTICS_API_KEY")
-    if is_placeholder(predict_url):
+    if is_placeholder(raw_predict_url):
         missing.append("ULTRALYTICS_ENDPOINT_URL")
     if missing:
         return "", "", (
             "Ultralytics is not configured. Set "
             + " and ".join(missing)
-            + " in backend/.env, then restart Flask."
+            + " in project environment variables, then redeploy."
         )
 
+    predict_url = normalize_predict_url(raw_predict_url)
     parts = urlsplit(predict_url)
-    if (
-        parts.scheme != "https"
-        or not parts.hostname
-        or parts.path.rstrip("/") != "/predict"
-        or parts.query
-        or parts.fragment
-    ):
+    if not parts.hostname or not parts.path.endswith("/predict"):
         return "", "", (
-            "ULTRALYTICS_ENDPOINT_URL must be the exact HTTPS prediction URL, "
-            "including /predict, shown by the Ultralytics deployment API docs."
+            "ULTRALYTICS_ENDPOINT_URL must be a valid HTTPS URL (e.g. https://<deployment-host>/predict)."
         )
 
     return api_key, predict_url, None
 
 
 def endpoint_host() -> str | None:
-    parts = urlsplit(env_value("ULTRALYTICS_ENDPOINT_URL"))
-    if parts.scheme != "https" or not parts.hostname:
+    parts = urlsplit(normalize_predict_url(env_value("ULTRALYTICS_ENDPOINT_URL")))
+    if not parts.hostname:
         return None
     return parts.hostname
 
